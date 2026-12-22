@@ -1,200 +1,82 @@
-AdventureWorks Sales & Profitability Analysis
+# AdventureWorks — Sales & Profitability Analytics
 
-An end-to-end business intelligence portfolio project using SQL
-Server, Power BI, and DAX.
+**Business Intelligence portfolio project | SQL Server · Power BI · DAX**
 
-This project explores the AdventureWorks sales dataset to understand
-sales performance, product revenue and profitability, and customer
-purchasing behavior. It combines SQL-based analysis with an interactive
-Power BI dashboard to turn transactional data into business-focused
-insights.
+An end-to-end sales analytics project built around the AdventureWorks sample database. The project combines T-SQL analysis of customer orders with an interactive Power BI report covering sales performance, product profitability and purchasing behavior.
 
-> **Project focus:** Sales Analytics · Business Intelligence · SQL
-> Analysis · Data Visualization
+## Dashboard
 
-────────
+![AdventureWorks sales and profitability dashboard](images/sales-dashboard.png)
 
-Project Overview
+### Results at a glance
 
-The goal of this project is to answer practical business questions using
-sales data and present the findings in a clear, decision-oriented
-format.
+The overview screenshot shows the report's displayed results for **May 30, 2022–June 29, 2025** (AdventureWorks sample data).
 
-The analysis focuses on three areas:
+| Metric | Displayed result |
+| --- | ---: |
+| Product revenue | $109.85M |
+| Gross profit | $9.37M |
+| Gross profit margin | 8.53% |
+| Sales orders | 31,465 |
+| Units sold | 275K |
+| Repeat customer rate | 39.07% |
 
-• Sales performance: How sales change over time and how orders
-compare in value.
-• Product performance: Which products and product models
-contribute most to revenue and profitability.
-• Customer behavior: How customers purchase, how frequently they
-order, and how order values differ.
+### Business findings
 
-The work was completed using SQL Server for querying and analysis, and
-Power BI for interactive reporting and visualization.
+- Mountain-200 Black, 38 leads the displayed product-variant revenue ranking.
+- Product revenue rises from about $14.56M in 2022 to $43.67M in 2024; 2025 is only a partial reporting period, so it should not be compared directly with a full year.
+- Product-model profitability varies: Mountain-200 has a positive gross margin (17.58%), while Road-650 (-5.64%) and Touring-3000 (-7.64%) have negative margins in the model-level preview.
+- Revenue, margin, and units sold should be considered together when evaluating products.
 
-Business Questions
+These figures are transcribed from the included dashboard previews, not independently recalculated against the database. Filters and measure definitions in the PBIX may affect results.
 
-This project investigates questions such as:
+### Product-model profitability
 
-1. How does sales performance change across different years?
-2. Which products generate the highest revenue?
-3. Which products and product models show strong profitability?
-4. How do order values differ across customers?
-5. Which customers place multiple orders?
-6. How can customer purchasing behavior support business decisions?
-7. How can product-level performance be used to support inventory and
-commercial decisions?
+![Product model revenue and gross profit analysis](images/product-profitability.png)
 
-Tools & Technologies
+## Business questions
 
-────────
+- How does sales performance change across dates and territories?
+- Which products generate the most revenue, units sold, and gross profit?
+- Which product models have stronger or weaker margins?
+- How do order values and order frequency differ across customers?
 
-Tool                                Purpose
+## Approach and skills
 
-────────
+| Layer | Implementation |
+| --- | --- |
+| Data source | AdventureWorks sample relational database |
+| SQL analysis | T-SQL joins, CTEs, subqueries, aggregations, CASE, RANK, DENSE_RANK, ROW_NUMBER, LAG and partitioned rankings |
+| BI reporting | Power BI Desktop, DAX measures, KPI cards, trend charts, ranked bar charts, tables and date/region/model slicers |
+| Interpretation | Sales trends, customer purchasing patterns, product and model profitability |
 
-SQL Server                          Querying and analyzing relational
-sales data
+## Repository structure
 
-SQL Server Management Studio (SSMS) Writing and executing SQL queries
+```text
+Adventure-Works/
+├── power-bi/
+│   └── adventureworks-sales-analysis.pbix
+├── sql/
+│   ├── README.md
+│   └── sales_analysis.sql
+├── images/
+│   ├── sales-dashboard.png
+│   ├── product-profitability.png
+│   └── sales-dashboard-alternate.png
+└── README.md
+```
 
-Microsoft Power BI                  Building interactive reports and
-dashboards
+## Explore the project
 
-DAX                                 Creating analytical calculations
-and measures
+1. Review the dashboard previews above.
+2. Open the [SQL analysis](sql/sales_analysis.sql) and [SQL notes](sql/README.md).
+3. Download the [Power BI report](power-bi/adventureworks-sales-analysis.pbix) and open it in Power BI Desktop.
+4. To execute SQL or refresh the report, use a compatible AdventureWorks sample database in SQL Server and update connection settings if required.
 
-Excel                               Supporting data review and analysis
+The repository includes the report, screenshots and SQL; it does not include a SQL Server database backup. The original PBIX and SQL are preserved unchanged.
 
-Analysis & Implementation
+## Author
 
-1. SQL Analysis
+**Abdelrahman Yasser** — Business Information Systems student
 
-The SQL analysis includes:
-
-• Joining customer and sales-order data.
-• Aggregating and comparing sales values.
-• Ranking orders using RANK(), DENSE_RANK(), and ROW_NUMBER().
-• Using PARTITION BY to rank orders within each customer.
-• Applying Common Table Expressions (CTEs) to organize multi-step
-analysis.
-• Using subqueries and EXISTS to identify customers based on order
-activity.
-• Applying LAG() to compare order values within customer-level
-analysis.
-• Categorizing orders with CASE.
-• Using filtering and grouping to investigate customer order
-frequency.
-• Applying SQL functions such as COALESCE, DATEDIFF, UPPER,
-LEN, LEFT, and RIGHT.
-
-These techniques were used to explore order patterns, customer activity,
-and product and sales performance.
-
-2. Power BI Dashboard
-
-An interactive Power BI report was developed to present the sales
-analysis visually.
-
-The dashboard includes views for:
-
-• Overall sales performance.
-• Product and product-model performance.
-• Revenue and gross-profit analysis.
-• Profit-margin comparisons.
-• Customer purchasing behavior.
-
-The report is intended to help users explore performance across products
-and time periods and identify areas that may deserve further business
-investigation.
-
-Dashboard Preview
-
-Full Dashboard
-
-AdventureWorks Sales Analysis - Full Dashboard
-
-Product Model & Profit Margin Analysis
-
-AdventureWorks Product Model and Profit Margin Analysis
-
-Key Analytical Takeaways
-
-The analysis highlights several useful directions for business
-investigation:
-
-• Compare product revenue and profitability rather than relying on
-sales volume alone.
-• Review performance at the product-model and product-variant levels
-to understand differences within a product family.
-• Examine customer order frequency and order values to better
-understand purchasing behavior.
-• Use year-based comparisons to identify changes in sales and
-profitability over time.
-• Validate product-level findings against the underlying data before
-making inventory, pricing, or promotion decisions.
-
-Note: The dashboard and SQL files are the source of truth for the
-project results. Specific figures and business conclusions should be
-checked against the report and dataset before being quoted
-independently.
-
-Business Value
-
-This project demonstrates how SQL analysis and BI reporting can support
-business users by helping them:
-
-• Monitor sales and profitability.
-• Identify high-performing products and product models.
-• Investigate customer purchasing patterns.
-• Compare performance across time periods.
-• Use data to guide further commercial analysis and decision-making.
-
-Repository Contents
-
-────────
-
-File                                Description
-
-────────
-
-Sales analysis.sql                SQL queries used for sales, order,
-and customer analysis
-
-Adventure works analysis.pbix     Interactive Power BI dashboard
-
-dashboard adv 1.png               Full dashboard preview
-
-dashboard adv 2.png               Product-model and profit-margin dashboard preview
-
-How to Explore the Project
-
-1. Review the dashboard screenshots above for a quick overview.
-2. Open Sales analysis.sql to inspect the SQL analysis and query
-techniques.
-3. Open Adventure works analysis.pbix in Microsoft Power BI Desktop
-to explore the interactive report.
-4. Use the business questions in this README as a guide while reviewing
-the analysis.
-
-Skills Demonstrated
-
-• SQL querying and relational data analysis
-• Joins, aggregations, CTEs, and subqueries
-• Window functions and analytical ranking
-• Customer and sales-order analysis
-• Power BI dashboard development
-• DAX-based analytical reporting
-• Data visualization and business communication
-• Translating business questions into data analysis
-
-Author
-
-Abdelrahman Yasser
-Business Information Systems Student | Aspiring BI & Data Analyst
-
-• GitHub: Udo0
-• Project Repository: AdventureWorks Sales & Profitability
-Analysis
-• LinkedIn: Abdelrahman
-    Yasser
+[GitHub portfolio](https://github.com/Udo0)
